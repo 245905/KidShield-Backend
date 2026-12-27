@@ -13,7 +13,7 @@ import java.util.Date;
 @Builder
 public class UsageStatsResponse {
 
-    private Date date;
+    private Long date;
     private String packageName;
 
     private Long lastTimeUsed;

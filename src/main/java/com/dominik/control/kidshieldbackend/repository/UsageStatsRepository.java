@@ -15,5 +15,6 @@ public interface UsageStatsRepository extends JpaRepository<UsageStats, Long> {
     List<UsageStats> findByUserAndDateAndPackageName(User user, Date date, String packageName);
     List<UsageStats> findByUserAndDate(User user, Date date);
     List<UsageStats> findByUserAndPackageName(User user, String packageName);
-
+    List<UsageStats> findByUserAndDateBetween(User user, Date startOfDay, Date endOfDay);
+    List<UsageStats> findByUserAndDateBetweenAndPackageName(User user, Date startOfDay, Date endOfDay, String packageName);
 }

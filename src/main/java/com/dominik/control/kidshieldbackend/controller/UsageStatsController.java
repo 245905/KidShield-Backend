@@ -7,6 +7,7 @@ import com.dominik.control.kidshieldbackend.security.KidShieldUserDetails;
 import com.dominik.control.kidshieldbackend.security.annotation.CurrentUser;
 import com.dominik.control.kidshieldbackend.service.UsageStatsService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -36,7 +37,7 @@ public class UsageStatsController {
     @GetMapping("/date/{date}")
     public ResponseEntity<List<UsageStatsResponse>> pullDataByDate(
             @CurrentUser KidShieldUserDetails currentUser,
-            @PathVariable Date date
+            @PathVariable @DateTimeFormat(pattern = "yyyy-MM-dd") Date date
             ){
 
         List<UsageStatsResponse> usageStatsResponses = usageStatsService.getByDate(currentUser.getId(), date);
@@ -48,7 +49,7 @@ public class UsageStatsController {
     @GetMapping("/date/{date}/name/{name}")
     public ResponseEntity<List<UsageStatsResponse>> pullDataByDateAndName(
             @CurrentUser KidShieldUserDetails currentUser,
-            @PathVariable Date date,
+            @PathVariable @DateTimeFormat(pattern = "yyyy-MM-dd") Date date,
             @PathVariable String name
     ){
 
