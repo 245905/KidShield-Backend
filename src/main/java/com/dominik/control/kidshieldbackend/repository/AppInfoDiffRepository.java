@@ -15,4 +15,6 @@ public interface AppInfoDiffRepository extends JpaRepository<AppInfoDiff, Long> 
     @Query("SELECT ai FROM AppInfoDiff ai WHERE ai.user = :user AND ai.referenceNumber = " +
             "(SELECT MAX(ai2.referenceNumber) FROM AppInfoDiff ai2 WHERE ai2.user = :user)")
     List<AppInfoDiff> findAllByUserWithMaxReferenceNumber(@Param("user") User user);
+
+    List<AppInfoDiff> findByUser(@Param("user") User user);
 }

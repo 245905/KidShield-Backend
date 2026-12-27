@@ -115,7 +115,8 @@ public class AppInfoDiffServiceImpl implements AppInfoDiffService {
         );
 
         List<AppInfoDiff> entities = appInfoDiffRepository.findAllByUserWithMaxReferenceNumber(monitored);
+        List<AppInfoDiff> allEntities = appInfoDiffRepository.findByUser(monitored);
 
-        return entities.stream().map(appInfoDiffMapper::toDto).toList();
+        return allEntities.stream().map(appInfoDiffMapper::toDto).toList();
     }
 }
