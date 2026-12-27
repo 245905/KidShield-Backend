@@ -70,4 +70,20 @@ public class StepCountServiceImpl implements StepCountService {
 
         return entities.stream().map(stepCountMapper::toDto).toList();
     }
+
+    @Override
+    @Transactional
+    public List<StepCountResponse> getData(Long userId){
+        User user = userRepository.findById(userId).orElseThrow(
+                () -> new UserNotFoundException("User not found with id: " + userId)
+        );
+
+        User monitored = userRepository.findBySupervisorsContaining(user).orElseThrow(
+                () -> new UserNotFoundException("Monitored user not found for user with id: " + userId)
+        );
+
+        List<StepCount> entities = stepCountRepository.findByUser(monitored);
+
+        return entities.stream().map(stepCountMapper::toDto).toList();
+    }
 }

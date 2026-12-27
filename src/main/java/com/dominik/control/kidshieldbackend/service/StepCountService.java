@@ -10,4 +10,5 @@ public interface StepCountService {
     List<StepCount> storeData(Long userId, List<StepCountRequest> stepCountRequests);
     List<StepCountResponse> getBetween(Long userId, Long startTime, Long endTime);
     List<StepCountResponse> getRecent(Long userId, Long time);
+    List<StepCountResponse> getData(Long userId);
 }
