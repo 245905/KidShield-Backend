@@ -5,6 +5,7 @@ import com.dominik.control.kidshieldbackend.dto.HourlyStatsResponse;
 import com.dominik.control.kidshieldbackend.exception.UserNotFoundException;
 import com.dominik.control.kidshieldbackend.mapper.HourlyStatsMapper;
 import com.dominik.control.kidshieldbackend.model.HourlyStats;
+import com.dominik.control.kidshieldbackend.model.UsageStats;
 import com.dominik.control.kidshieldbackend.model.User;
 import com.dominik.control.kidshieldbackend.repository.HourlyStatsRepository;
 import com.dominik.control.kidshieldbackend.repository.UserRepository;
@@ -13,6 +14,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.Date;
 import java.util.List;
 
@@ -56,7 +61,15 @@ public class HourlyStatsServiceImpl implements HourlyStatsService {
                 () -> new UserNotFoundException("Monitored user not found for user with id: " + userId)
         );
 
-        List<HourlyStats> entities = hourlyStatsRepository.findByUserAndDate(monitored, date);
+        LocalDate localDate = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+
+        LocalDateTime startOfDay = localDate.atStartOfDay();
+        LocalDateTime endOfDay = localDate.atTime(LocalTime.MAX);
+
+        Date startDate = Date.from(startOfDay.atZone(ZoneId.systemDefault()).toInstant());
+        Date endDate = Date.from(endOfDay.atZone(ZoneId.systemDefault()).toInstant());
+
+        List<HourlyStats> entities = hourlyStatsRepository.findByUserAndDateBetween(monitored, startDate, endDate);
 
         return entities.stream().map(hourlyStatsMapper::toDto).toList();
     }
@@ -90,7 +103,15 @@ public class HourlyStatsServiceImpl implements HourlyStatsService {
                 () -> new UserNotFoundException("Monitored user not found for user with id: " + userId)
         );
 
-        List<HourlyStats> entities = hourlyStatsRepository.findByUserAndDateAndPackageName(monitored, date, name);
+        LocalDate localDate = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+
+        LocalDateTime startOfDay = localDate.atStartOfDay();
+        LocalDateTime endOfDay = localDate.atTime(LocalTime.MAX);
+
+        Date startDate = Date.from(startOfDay.atZone(ZoneId.systemDefault()).toInstant());
+        Date endDate = Date.from(endOfDay.atZone(ZoneId.systemDefault()).toInstant());
+
+        List<HourlyStats> entities = hourlyStatsRepository.findByUserAndDateBetweenAndPackageName(monitored, startDate, endDate, name);
 
         return entities.stream().map(hourlyStatsMapper::toDto).toList();
     }

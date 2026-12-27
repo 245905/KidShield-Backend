@@ -15,4 +15,6 @@ public interface HourlyStatsRepository extends JpaRepository<HourlyStats, Long> 
     List<HourlyStats> findByUserAndDateAndPackageName(User user, Date date, String packageName);
     List<HourlyStats> findByUserAndDate(User user, Date date);
     List<HourlyStats> findByUserAndPackageName(User user, String packageName);
+    List<HourlyStats> findByUserAndDateBetween(User user, Date startOfDay, Date endOfDay);
+    List<HourlyStats> findByUserAndDateBetweenAndPackageName(User user, Date startOfDay, Date endOfDay, String packageName);
 }

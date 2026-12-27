@@ -6,15 +6,13 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.Date;
-
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
 public class HourlyStatsResponse {
 
-    private Date date;
+    private Long date;
     private Integer hour;
     private Long totalTime;
     private String packageName;
