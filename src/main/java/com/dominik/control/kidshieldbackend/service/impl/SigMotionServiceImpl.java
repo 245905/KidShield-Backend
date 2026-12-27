@@ -70,4 +70,20 @@ public class SigMotionServiceImpl implements SigMotionService {
 
         return entities.stream().map(sigMotionMapper::toDto).toList();
     }
+
+    @Override
+    @Transactional
+    public List<SigMotionResponse> getData(Long userId){
+        User user = userRepository.findById(userId).orElseThrow(
+                () -> new UserNotFoundException("User not found with id: " + userId)
+        );
+
+        User monitored = userRepository.findBySupervisorsContaining(user).orElseThrow(
+                () -> new UserNotFoundException("Monitored user not found for user with id: " + userId)
+        );
+
+        List<SigMotion> entities = sigMotionRepository.findByUser(monitored);
+
+        return entities.stream().map(sigMotionMapper::toDto).toList();
+    }
 }

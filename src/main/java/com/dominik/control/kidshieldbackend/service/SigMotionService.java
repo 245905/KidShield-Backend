@@ -10,4 +10,5 @@ public interface SigMotionService {
     List<SigMotion> storeData(Long userId, List<SigMotionRequest> sigMotionRequests);
     List<SigMotionResponse> getBetween(Long userId, Long startTime, Long endTime);
     List<SigMotionResponse> getRecent(Long userId, Long time);
+    List<SigMotionResponse> getData(Long userId);
 }
