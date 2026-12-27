@@ -70,4 +70,21 @@ public class PointServiceImpl implements PointService {
 
         return entities.stream().map(pointMapper::toDto).toList();
     }
+
+    @Override
+    @Transactional
+    public List<PointResponse> getAllPoints(Long userId){
+        User user = userRepository.findById(userId).orElseThrow(
+                () -> new UserNotFoundException("User not found with id: " + userId)
+        );
+
+        User monitored = userRepository.findBySupervisorsContaining(user).orElseThrow(
+                () -> new UserNotFoundException("Monitored user not found for user with id: " + userId)
+        );
+
+        List<Point> entities = pointRepository.findByUser(monitored);
+
+        return entities.stream().map(pointMapper::toDto).toList();
+    }
+
 }

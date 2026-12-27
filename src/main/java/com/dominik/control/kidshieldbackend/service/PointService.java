@@ -10,4 +10,5 @@ public interface PointService {
     List<Point> storeData(Long userId, List<PointRequest> pointRequests);
     List<PointResponse> getBetween(Long userId, Long startTime, Long endTime);
     List<PointResponse> getRecent(Long userId, Long time);
+    List<PointResponse> getAllPoints(Long userId);
 }

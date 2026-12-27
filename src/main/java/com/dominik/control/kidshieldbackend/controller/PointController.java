@@ -32,6 +32,17 @@ public class PointController {
     }
 
     @PreAuthorize("hasRole('SUPERVISOR')")
+    @GetMapping
+    public ResponseEntity<List<PointResponse>> pullData(
+            @CurrentUser KidShieldUserDetails currentUser
+    ){
+
+        List<PointResponse> pointResponses = pointService.getAllPoints(currentUser.getId());
+
+        return ResponseEntity.ok(pointResponses);
+    }
+
+    @PreAuthorize("hasRole('SUPERVISOR')")
     @GetMapping("/time/{time}")
     public ResponseEntity<List<PointResponse>> pullRecentData(
             @CurrentUser KidShieldUserDetails currentUser,
